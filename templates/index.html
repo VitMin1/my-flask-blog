@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+    <h1>Лента публикаций</h1>
+    
+    {% if posts %}
+        {% for post in posts %}
+            <div class="card">
+                <h2>{{ post[1] }}</h2>
+                <span class="post-date">Опубликовано: {{ post[3] }}</span>
+                <p style="white-space: pre-line;">{{ post[2] }}</p>
+                
+                <!-- Блок с кнопками управления -->
+                <div style="margin-top: 15px; display: flex; gap: 10px;">
+                    <!-- Ссылка на редактирование передает ID поста -->
+                    <a href="/edit/{{ post[0] }}" class="btn" style="background: #ffc107; color: #212529;">Редактировать</a>
+                    
+                    <!-- Кнопка удаления отправляет форму POST -->
+                    <form action="/delete/{{ post[0] }}" method="POST" style="display: inline;" onsubmit="return confirm('Вы уверены, что хотите удалить эту статью?');">
+                        <button type="submit" class="btn" style="background: #dc3545;">Удалить</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="card">
+            <p>Статей пока нет. Будьте первым, кто создаст публикацию!</p>
+        </div>
+    {% endif %}
+{% endblock %}
