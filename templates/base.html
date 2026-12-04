@@ -1,36 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>{% block title %}Мой Блог{% endblock %}</title>
-    <style>
-        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 0; }
-        .navbar { background-color: #343a40; padding: 15px; text-align: center; }
-        .navbar a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; }
-        .navbar a:hover { color: #007bff; }
-        .container { max-width: 800px; margin: 30px auto; padding: 0 20px; }
-        .card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
-        h1, h2 { color: #333; }
-        .btn { background: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 4px; text-decoration: none; cursor: pointer; font-size: 16px; }
-        .btn:hover { background: #0056b3; }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
-        .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-        .post-date { color: #888; font-size: 12px; }
-    </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Мой блог{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='blog.css') }}">
 </head>
 <body>
-
-    <div class="navbar">
-        <a href="/">Главная блоги</a>
-        <a href="/create">Написать статью</a>
-    </div>
-
-    <div class="container">
-        {% block content %}
-        <!-- Сюда будет подставляться код из других файлов -->
-        {% endblock %}
-    </div>
-
+    <a class="skip-link" href="#main">К содержимому</a>
+    <header class="site-header">
+        <nav class="shell nav" aria-label="Основная навигация">
+            <a class="brand" href="{{ url_for('home') }}">
+                <span class="brand-mark" aria-hidden="true"></span>
+                Мой блог
+            </a>
+            {% if is_author %}
+                <div class="nav-actions">
+                    <a class="button button-primary" href="{{ url_for('create') }}" aria-label="Написать статью">
+                        <span class="button-icon" aria-hidden="true">+</span>
+                        <span>Написать<span class="nav-action-word"> статью</span></span>
+                    </a>
+                    <form method="post" action="{{ url_for('logout') }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="button button-quiet" type="submit">Выйти</button>
+                    </form>
+                </div>
+            {% elif author_enabled %}
+                <a class="button button-outline" href="{{ url_for('login') }}">
+                    Войти <span aria-hidden="true">↗</span>
+                </a>
+            {% endif %}
+        </nav>
+    </header>
+    <main class="shell main" id="main">
+        {% for message in get_flashed_messages() %}
+            <p class="notice" role="status">{{ message }}</p>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </main>
 </body>
 </html>

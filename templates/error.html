@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% set headings = {400: 'Не удалось отправить форму', 403: 'Доступ закрыт', 404: 'Страница не найдена'} %}
+{% block title %}{{ headings[code] }} · Мой блог{% endblock %}
+
+{% block content %}
+    <div class="form-page form-page-narrow">
+        <div class="panel error-panel">
+            <h1>{{ headings[code] }}</h1>
+            {% if code == 400 %}
+                <p>Откройте форму заново и повторите попытку.</p>
+            {% elif code == 403 %}
+                <p>Для этого действия нужен вход автора.</p>
+            {% endif %}
+            <a class="button button-primary" href="{{ url_for('home') }}">К публикациям</a>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Вход для автора · Мой блог{% endblock %}
+
+{% block content %}
+    <div class="form-page form-page-narrow">
+        <a class="text-link back-link" href="{{ url_for('home') }}"><span aria-hidden="true">←</span> К публикациям</a>
+        <div class="panel">
+            <h1>Вход для автора</h1>
+            <form class="editor-form" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="field">
+                    <label for="password">Пароль</label>
+                    <input id="password" type="password" name="password" autocomplete="current-password" required
+                           {% if error %}aria-invalid="true" aria-describedby="password-error"{% endif %}>
+                    {% if error %}
+                        <p class="field-error" id="password-error">{{ error }}</p>
+                    {% endif %}
+                </div>
+                <div class="form-actions">
+                    <button class="button button-primary" type="submit">Войти</button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

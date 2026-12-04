@@ -1,32 +1,40 @@
 {% extends 'base.html' %}
 
-{% block title %}Главная страница{% endblock %}
-
 {% block content %}
-    <h1>Лента публикаций</h1>
-    
-    {% if posts %}
+    <div class="hero">
+        <h1>Мой блог</h1>
+    </div>
+
+    <section class="feed" aria-labelledby="feed-heading">
+        <div class="section-heading">
+            <h2 id="feed-heading">Публикации</h2>
+        </div>
         {% for post in posts %}
-            <div class="card">
-                <h2>{{ post[1] }}</h2>
-                <span class="post-date">Опубликовано: {{ post[3] }}</span>
-                <p style="white-space: pre-line;">{{ post[2] }}</p>
-                
-                <!-- Блок с кнопками управления -->
-                <div style="margin-top: 15px; display: flex; gap: 10px;">
-                    <!-- Ссылка на редактирование передает ID поста -->
-                    <a href="/edit/{{ post[0] }}" class="btn" style="background: #ffc107; color: #212529;">Редактировать</a>
-                    
-                    <!-- Кнопка удаления отправляет форму POST -->
-                    <form action="/delete/{{ post[0] }}" method="POST" style="display: inline;" onsubmit="return confirm('Вы уверены, что хотите удалить эту статью?');">
-                        <button type="submit" class="btn" style="background: #dc3545;">Удалить</button>
-                    </form>
+            <article class="post">
+                <p class="post-date">{{ post.date_posted }}</p>
+                <div class="post-main">
+                    <h3>{{ post.title }}</h3>
+                    <p class="post-body">{{ post.content }}</p>
+                    {% if is_author %}
+                        <div class="post-actions">
+                            <a class="button button-outline" href="{{ url_for('edit_post', id=post.id) }}">Редактировать</a>
+                            <form method="post" action="{{ url_for('delete_post', id=post.id) }}"
+                                  onsubmit="return window.confirm('Удалить эту статью?');">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button class="button button-danger" type="submit">Удалить</button>
+                            </form>
+                        </div>
+                    {% endif %}
                 </div>
+            </article>
+        {% else %}
+            <div class="empty-state">
+                <span class="empty-mark brand-mark" aria-hidden="true"></span>
+                <h3>Пока нет публикаций</h3>
+                {% if is_author %}
+                    <a class="text-link" href="{{ url_for('create') }}">Написать первую статью <span aria-hidden="true">→</span></a>
+                {% endif %}
             </div>
         {% endfor %}
-    {% else %}
-        <div class="card">
-            <p>Статей пока нет. Будьте первым, кто создаст публикацию!</p>
-        </div>
-    {% endif %}
+    </section>
 {% endblock %}

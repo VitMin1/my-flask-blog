@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% set heading = 'Редактировать статью' if post is defined else 'Новая статья' %}
+{% block title %}{{ heading }} · Мой блог{% endblock %}
+
+{% block content %}
+    <div class="form-page">
+        <a class="text-link back-link" href="{{ url_for('home') }}"><span aria-hidden="true">←</span> К публикациям</a>
+        <div class="panel">
+            <h1>{{ heading }}</h1>
+            <form class="editor-form" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="field">
+                    <label for="title">Заголовок</label>
+                    <input id="title" name="title" value="{{ title }}" placeholder="Название статьи" required
+                           {% if errors.title %}aria-invalid="true" aria-describedby="title-error"{% endif %}>
+                    {% if errors.title %}
+                        <p class="field-error" id="title-error">{{ errors.title }}</p>
+                    {% endif %}
+                </div>
+                <div class="field">
+                    <label for="content">Текст статьи</label>
+                    <textarea id="content" name="content" rows="8" placeholder="Начните писать…" required
+                              {% if errors.content %}aria-invalid="true" aria-describedby="content-error"{% endif %}>
+{{ content }}</textarea>
+                    {% if errors.content %}
+                        <p class="field-error" id="content-error">{{ errors.content }}</p>
+                    {% endif %}
+                </div>
+                <div class="form-actions">
+                    <button class="button button-primary" type="submit">
+                        {{ 'Сохранить изменения' if post is defined else 'Опубликовать' }}
+                    </button>
+                    <a class="button button-outline" href="{{ url_for('home') }}">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}
